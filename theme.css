@@ -33,10 +33,17 @@ settings:
       SF Mono, Menlo, Consolas, Liberation Mono, monospace
 */
 
-/* ── Palette ── */
+/* ═══ 1. Palette tokens ═══
+   Raw Kanagawa color values. Variants below map these onto Obsidian
+   variables; nothing outside this section and the variant blocks may
+   reference palette names directly. */
+
 body {
+  /* Sumi ink (Wave darks) */
   --sumiInk0: #16161D; --sumiInk1: #181820; --sumiInk2: #1a1a22;
   --sumiInk3: #1F1F28; --sumiInk4: #2A2A37; --sumiInk5: #363646; --sumiInk6: #54546D;
+
+  /* Wave accents */
   --waveBlue1: #223249; --waveBlue2: #2D4F67;
   --winterGreen: #2B3328; --winterYellow: #49443C; --winterRed: #43242B; --winterBlue: #252535;
   --autumnGreen: #76946A; --autumnRed: #C34043; --autumnYellow: #DCA561;
@@ -47,6 +54,8 @@ body {
   --lightBlue: #A3D4D5; --waveAqua2: #7AA89F;
   --springGreen: #98BB6C; --boatYellow1: #938056; --boatYellow2: #C0A36E; --carpYellow: #E6C384;
   --sakuraPink: #D27E99; --waveRed: #E46876; --peachRed: #FF5D62; --surimiOrange: #FFA066; --katanaGray: #717C7C;
+
+  /* Dragon palette */
   --dragonBlack0: #0d0c0c; --dragonBlack1: #12120f; --dragonBlack2: #1D1C19; --dragonBlack3: #181616;
   --dragonBlack4: #282727; --dragonBlack5: #393836; --dragonBlack6: #625e5a;
   --dragonWhite: #c5c9c5; --dragonGreen: #87a987; --dragonGreen2: #8a9a7b;
@@ -54,6 +63,8 @@ body {
   --dragonGray: #a6a69c; --dragonGray2: #9e9b93; --dragonGray3: #7a8382;
   --dragonBlue2: #8ba4b0; --dragonViolet: #8992a7; --dragonRed: #c4746e;
   --dragonAqua: #8ea4a2; --dragonAsh: #737c73; --dragonTeal: #949fb5; --dragonYellow: #c4b28a;
+
+  /* Lotus palette */
   --lotusInk1: #545464; --lotusInk2: #43436c; --lotusGray: #dcd7ba;
   --lotusGray2: #716e61; --lotusGray3: #8a8980;
   --lotusWhite0: #d5cea3; --lotusWhite1: #dcd5ac; --lotusWhite2: #e5ddb0; --lotusWhite3: #f2ecbc;
@@ -66,9 +77,16 @@ body {
   --lotusRed: #c84053; --lotusRed2: #d7474b; --lotusRed3: #e82424; --lotusRed4: #d9a594;
   --lotusAqua: #597b75; --lotusAqua2: #5e857a;
   --lotusTeal1: #4e8ca2; --lotusTeal2: #6693bf; --lotusTeal3: #5a7785; --lotusCyan: #d7e3d8;
+
+  /* List decoration (not part of the Kanagawa palette) */
+  --listLine: #92CDD6; --listBullet: #8abeb7;
 }
 
-/* ── Wave (dark default) ── */
+/* ═══ 2. Variant: Wave (dark default) ═══
+   Maps palette tokens onto Obsidian variables. Each variant block sets
+   the same variable surface: scheme, base ramp, accent, surfaces, text,
+   headings, canvas, links, code syntax. */
+
 body.theme-dark {
   --color-scheme: dark;
   --highlight-mix-blend-mode: lighten;
@@ -98,6 +116,9 @@ body.theme-dark {
   --color-accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
   --color-accent-1: hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) - 3.8%));
   --color-accent-2: hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 3.8%));
+  --accent-h: 215; --accent-s: 71%; --accent-l: 77%;
+  --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+  --interactive-accent-rgb: var(--color-blue-rgb);
   --background-modifier-form-field: var(--color-base-25);
   --interactive-normal: var(--color-base-30);
   --interactive-hover: var(--color-base-35);
@@ -110,8 +131,9 @@ body.theme-dark {
   --shadow-l: 0px 1.8px 7.3px rgb(0 0 0 / 7.1%), 0px 6.3px 24.7px rgb(0 0 0 / 11.2%), 0px 30px 90px rgb(0 0 0 / 20%);
   --pdf-shadow: 0 0 0 1px var(--background-modifier-border);
   --pdf-thumbnail-shadow: 0 0 0 1px var(--background-modifier-border);
+  --titlebar-background-focused: var(--titlebar-background);
 
-  /* Kanagawa Wave colors */
+  /* Surfaces and text */
   --background-primary: var(--sumiInk3);
   --background-primary-alt: var(--sumiInk4);
   --background-secondary: var(--sumiInk1);
@@ -138,12 +160,8 @@ body.theme-dark {
   --text-mark: var(--carpYellow);
   --interactive-accent: var(--crystalBlue);
   --blockquote-border: var(--springViolet1);
-  --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
-  --interactive-accent-rgb: var(--color-blue-rgb);
-  --accent-h: 215; --accent-s: 71%; --accent-l: 77%;
-  --titlebar-background-focused: var(--titlebar-background);
 
-  /* Kanagawa code syntax */
+  /* Code syntax */
   --code-normal: var(--fujiGray);
   --code-background: var(--sumiInk0);
   --kanagawa-foreground: var(--fujiWhite);
@@ -156,7 +174,8 @@ body.theme-dark {
   --kanagawa-string: var(--springGreen);
 }
 
-/* ── Dragon (dark alt) ── */
+/* ═══ 3. Variant: Dragon (dark alt) ═══ */
+
 body.theme-dark.kanagawa-dragon {
   --color-scheme: dark;
   --mono-rgb-0: 13, 12, 12;
@@ -173,13 +192,14 @@ body.theme-dark.kanagawa-dragon {
   --color-base-20: #181616; --color-base-25: #282727; --color-base-30: #393836;
   --color-base-35: #625e5a; --color-base-40: #7a8382; --color-base-50: #a6a69c;
   --color-base-60: #c5c9c5; --color-base-70: #c5c9c5; --color-base-100: #c5c9c5;
+  --accent-h: 200; --accent-s: 27%; --accent-l: 67%;
   --background-modifier-form-field: var(--color-base-25);
   --interactive-normal: var(--color-base-30);
   --interactive-hover: var(--color-base-35);
   --background-modifier-cover: rgb(13 12 12 / 40%);
-  --accent-h: 200; --accent-s: 27%; --accent-l: 67%;
+  --titlebar-background-focused: var(--titlebar-background);
 
-  /* Kanagawa Dragon colors */
+  /* Surfaces and text */
   --background-primary: var(--dragonBlack3);
   --background-primary-alt: var(--dragonBlack4);
   --background-secondary: var(--dragonBlack1);
@@ -206,9 +226,8 @@ body.theme-dark.kanagawa-dragon {
   --text-mark: var(--dragonYellow);
   --interactive-accent: var(--dragonBlue2);
   --blockquote-border: var(--dragonGray3);
-  --titlebar-background-focused: var(--titlebar-background);
 
-  /* Dragon code syntax */
+  /* Code syntax */
   --code-normal: var(--dragonGray2);
   --code-background: var(--dragonBlack0);
   --kanagawa-foreground: var(--dragonWhite);
@@ -221,7 +240,8 @@ body.theme-dark.kanagawa-dragon {
   --kanagawa-string: var(--dragonGreen2);
 }
 
-/* ── Lotus (light) ── */
+/* ═══ 4. Variant: Lotus (light) ═══ */
+
 body.theme-light {
   --color-scheme: light;
   --highlight-mix-blend-mode: lighten;
@@ -251,6 +271,9 @@ body.theme-light {
   --color-accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
   --color-accent-1: hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) - 3.8%));
   --color-accent-2: hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 3.8%));
+  --accent-h: 220; --accent-s: 33%; --accent-l: 55%;
+  --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+  --interactive-accent-rgb: var(--color-blue-rgb);
   --background-modifier-form-field: var(--color-base-25);
   --interactive-normal: var(--color-base-30);
   --interactive-hover: var(--color-base-35);
@@ -263,8 +286,9 @@ body.theme-light {
   --shadow-l: 0px 1.8px 7.3px rgb(0 0 0 / 4%), 0px 6.3px 24.7px rgb(0 0 0 / 6%);
   --pdf-shadow: 0 0 0 1px var(--background-modifier-border);
   --pdf-thumbnail-shadow: 0 0 0 1px var(--background-modifier-border);
+  --titlebar-background-focused: var(--titlebar-background);
 
-  /* Kanagawa Lotus colors */
+  /* Surfaces and text */
   --background-primary: var(--lotusWhite3);
   --background-primary-alt: var(--lotusWhite4);
   --background-secondary: var(--lotusWhite1);
@@ -291,12 +315,8 @@ body.theme-light {
   --text-mark: var(--lotusYellow4);
   --interactive-accent: var(--lotusBlue3);
   --blockquote-border: var(--lotusViolet2);
-  --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
-  --interactive-accent-rgb: var(--color-blue-rgb);
-  --accent-h: 220; --accent-s: 33%; --accent-l: 55%;
-  --titlebar-background-focused: var(--titlebar-background);
 
-  /* Lotus code syntax */
+  /* Code syntax */
   --code-normal: var(--lotusGray3);
   --code-background: var(--lotusGray);
   --kanagawa-foreground: var(--lotusInk1);
@@ -309,14 +329,130 @@ body.theme-light {
   --kanagawa-string: var(--lotusGreen);
 }
 
-/* ============================
-   LINKS & BRACKETS
-   ============================ */
+/* ═══ 5. Typography ═══ */
 
-body .cm-url {
-  color: var(--text-link);
+.markdown-preview-view,
+.cm-s-obsidian {
+  color: var(--text-normal);
+  padding-inline: 8% 4%;
 }
 
+.mod-single-child .markdown-preview-view {
+  padding-inline: 10%;
+}
+
+.mod-single-child .cm-s-obsidian {
+  padding-inline: 8% 4%;
+}
+
+.markdown-preview-view h1,
+.cm-header-1 { color: var(--text-title-h1); }
+
+.markdown-preview-view h2,
+.cm-header-2 { color: var(--text-title-h2); }
+
+.markdown-preview-view h3,
+.cm-header-3 { color: var(--text-title-h3); }
+
+.markdown-preview-view h4,
+.cm-header-4 { color: var(--text-title-h4); }
+
+.markdown-preview-view h5,
+.cm-header-5 { color: var(--text-title-h5); }
+
+.markdown-preview-view h6,
+.cm-header-6 { color: var(--text-title-h6); }
+
+strong,
+.cm-strong {
+  color: var(--markup-code);
+}
+
+em,
+.cm-em {
+  color: var(--interactive-accent);
+}
+
+mark {
+  color: var(--background-primary);
+  background-color: var(--text-mark);
+  padding-block: 1px;
+}
+
+body .cm-highlight {
+  color: var(--background-primary);
+  background-color: var(--text-mark);
+  padding-block: 1px;
+}
+
+.markdown-preview-view mark {
+  color: var(--text-link);
+  background-color: var(--background-primary-alt);
+}
+
+hr,
+body .markdown-preview-view hr,
+.markdown-rendered hr {
+  background-color: var(--text-normal);
+  border-color: var(--text-normal);
+}
+
+body .cm-quote {
+  color: var(--interactive-accent);
+  font-style: italic;
+}
+
+body blockquote {
+  color: var(--interactive-accent);
+  font-style: italic;
+  border-color: var(--blockquote-border);
+}
+
+img {
+  display: block;
+  margin-inline: auto;
+}
+
+.cm-hmd-list-indent .cm-tab,
+ul ul {
+  position: relative;
+}
+
+.cm-hmd-list-indent .cm-tab::before,
+ul ul::before {
+  content: "";
+  border-left: 1px solid;
+  color: var(--listLine);
+  position: absolute;
+}
+
+.cm-hmd-list-indent .cm-tab::before {
+  left: 0;
+  top: -5px;
+  bottom: -4px;
+}
+
+ul ul::before {
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.cm-s-obsidian span.cm-formatting-list {
+  color: var(--listBullet);
+}
+
+ol {
+  display: block;
+  list-style-type: decimal;
+  margin-block: 1em;
+  margin-inline: 0;
+  padding-inline-start: 40px;
+}
+
+/* ═══ 6. Links, tags, embeds ═══ */
+
+body .cm-url,
 body .external-link {
   color: var(--text-link);
 }
@@ -325,39 +461,23 @@ a:not(.internal-link) {
   font-style: italic;
 }
 
-hr {
-  background-color: var(--text-normal);
-  border-color: var(--text-normal);
+a.tag {
+  color: var(--text-tag);
 }
 
-.markdown-preview-view hr {
-  background-color: var(--text-normal);
-  border-color: var(--text-normal);
-}
-
-.markdown-rendered hr {
-  background-color: var(--text-normal);
-  border-color: var(--text-normal);
+body .cm-tag,
+body .cm-hashtag {
+  color: var(--text-tag);
 }
 
 body .markdown-embed {
-  padding-left: 8px;
-  padding-right: 4px;
-  margin-left: 8px;
-  margin-right: 4px;
+  padding-inline: 8px 4px;
+  margin-inline: 8px 4px;
 }
 
 .markdown-embed-title {
   color: var(--text-link);
   display: none;
-}
-
-.markdown-preview-view .markdown-embed-content > :first-child {
-  margin-top: 0;
-}
-
-.markdown-preview-view .markdown-embed-content > :last-child {
-  margin-bottom: 0;
 }
 
 body .markdown-embed-link {
@@ -369,33 +489,15 @@ body .markdown-embed-link:hover {
   color: var(--text-link);
 }
 
-/* ============================
-   EMPTY STATE
-   ============================ */
-
-body .empty-state-title {
-  color: var(--text-title-h1);
+.markdown-preview-view .markdown-embed-content > :first-child {
+  margin-top: 0;
 }
 
-body .empty-state-action {
-  color: var(--text-muted);
+.markdown-preview-view .markdown-embed-content > :last-child {
+  margin-bottom: 0;
 }
 
-body .empty-state-action:hover {
-  color: var(--text-normal);
-}
-
-/* ============================
-   GRAPH VIEW
-   ============================ */
-
-body #graph-view-canvas .links {
-  stroke: var(--interactive-accent-rgb);
-}
-
-/* ============================
-   CODE BLOCKS
-   ============================ */
+/* ═══ 7. Code and syntax ═══ */
 
 body pre code {
   padding: 5px;
@@ -409,6 +511,11 @@ body .markdown-preview-view pre {
   padding: 0;
 }
 
+code {
+  background-color: var(--code-background);
+  color: var(--kanagawa-foreground);
+}
+
 body .cm-inline-code {
   background-color: var(--background-primary-alt);
   color: var(--kanagawa-foreground);
@@ -419,11 +526,39 @@ body .CodeMirror-code span.cm-inline-code {
   color: var(--markup-code);
 }
 
+body .cm-s-obsidian span.cm-inline-code {
+  border: 1px solid var(--color-base-35);
+  border-radius: 4px;
+}
+
+.cm-s-obsidian span.cm-formatting-code.cm-inline-code {
+  border-right-width: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.cm-s-obsidian span.cm-formatting-code.cm-inline-code + span.cm-inline-code {
+  border-right: none;
+  border-left: none;
+  border-radius: 0;
+}
+
+.cm-s-obsidian span.cm-formatting-code.cm-inline-code + span.cm-inline-code + span.cm-formatting-code.cm-inline-code {
+  border-left-width: 0;
+  border-radius: 0 4px 4px 0;
+  border-right-width: 1px;
+}
+
+.cm-s-obsidian pre.HyperMD-codeblock {
+  color: var(--markup-code);
+}
+
 .cm-hmd-codeblock {
   color: var(--kanagawa-foreground);
 }
 
-.cm-hmd-codeblock.cm-keyword {
+.cm-hmd-codeblock.cm-keyword,
+.cm-hmd-codeblock.cm-operator {
   color: var(--kanagawa-keyword);
 }
 
@@ -433,10 +568,6 @@ body .CodeMirror-code span.cm-inline-code {
 
 .cm-hmd-codeblock.cm-variable {
   color: var(--kanagawa-variable);
-}
-
-.cm-hmd-codeblock.cm-operator {
-  color: var(--kanagawa-keyword);
 }
 
 .cm-hmd-codeblock.cm-number {
@@ -455,11 +586,6 @@ body .CodeMirror-code span.cm-inline-code {
   color: var(--kanagawa-comment);
 }
 
-code {
-  background-color: var(--code-background);
-  color: var(--kanagawa-foreground);
-}
-
 .token.function {
   color: var(--kanagawa-definition);
 }
@@ -468,7 +594,8 @@ code {
   color: var(--kanagawa-keyword);
 }
 
-.token.number {
+.token.number,
+.token.boolean {
   color: var(--kanagawa-number);
 }
 
@@ -476,81 +603,30 @@ code {
   color: var(--kanagawa-function);
 }
 
-.token.boolean {
-  color: var(--kanagawa-number);
-}
-
 .token.string {
   color: var(--kanagawa-string);
 }
 
-.cm-s-obsidian pre.HyperMD-codeblock {
-  color: var(--markup-code);
+.CodeMirror-foldgutter-folded::after,
+.CodeMirror-foldgutter-open::after {
+  opacity: 0.5;
+  color: var(--text-link);
 }
 
-body .cm-s-obsidian span.cm-inline-code {
-  border: 1px solid var(--color-base-35);
-  border-radius: 4px;
+.CodeMirror-foldgutter-folded:hover::after,
+.CodeMirror-foldgutter-open:hover::after {
+  opacity: 1;
 }
 
-.cm-s-obsidian span.cm-formatting-code.cm-inline-code {
-  border-right-width: 0;
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+.CodeMirror-foldgutter-folded::after {
+  content: "\25BA";
 }
 
-.cm-s-obsidian span.cm-formatting-code.cm-inline-code + span.cm-inline-code {
-  border-right: none;
-  border-left: none;
-  border-radius: 0;
+.CodeMirror-foldgutter-open::after {
+  content: "\25BC";
 }
 
-.cm-s-obsidian span.cm-formatting-code.cm-inline-code + span.cm-inline-code + span.cm-formatting-code.cm-inline-code {
-  border-left-width: 0;
-  border-radius: 0 4px 4px 0;
-  border-right-width: 1px;
-}
-
-/* ============================
-   BLOCKQUOTES
-   ============================ */
-
-body .cm-quote {
-  color: var(--interactive-accent);
-  font-style: italic;
-}
-
-body blockquote {
-  color: var(--interactive-accent);
-  font-style: italic;
-  border-color: var(--blockquote-border);
-}
-
-/* ============================
-   IMAGES
-   ============================ */
-
-img {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ============================
-   TABLES
-   ============================ */
-
-body th {
-  border: 1px solid var(--background-primary-alt);
-}
-
-body td {
-  border: 1px solid var(--background-primary-alt);
-}
-
-thead {
-  border-bottom: 4px solid var(--background-primary-alt);
-}
+/* ═══ 8. Tables ═══ */
 
 .table {
   background-color: var(--background-secondary-alt);
@@ -561,9 +637,34 @@ thead {
   border-radius: 4px;
 }
 
-/* ============================
-   SIDEBAR & DOCK
-   ============================ */
+body th,
+body td {
+  border: 1px solid var(--background-primary-alt);
+}
+
+thead {
+  border-bottom: 4px solid var(--background-primary-alt);
+}
+
+/* ═══ 9. App chrome ═══
+   Sidebar, tabs, ribbon, status bar, notices, dialogs, search.
+   body prefix raises specificity over Obsidian defaults. */
+
+body .empty-state-title {
+  color: var(--text-title-h1);
+}
+
+body .empty-state-action {
+  color: var(--text-muted);
+}
+
+body .empty-state-action:hover {
+  color: var(--text-normal);
+}
+
+body #graph-view-canvas .links {
+  stroke: var(--interactive-accent-rgb);
+}
 
 body .view-action {
   color: var(--text-muted);
@@ -581,10 +682,6 @@ body .view-action.is-active {
 
 body .side-dock-ribbon-action {
   color: var(--text-muted);
-}
-
-body .side-dock-ribbon-action:hover {
-  color: var(--text-normal);
 }
 
 body .workspace-tab-header {
@@ -609,19 +706,11 @@ button.mod-cta {
 
 body .side-dock-panels-container {
   background-color: var(--background-secondary-alt);
-  color: var(background-secondary-alt);
 }
 
-body .file-view-actions a {
-  color: var(--text-muted);
-}
-
+body .file-view-actions a,
 body .file-view-actions a:hover {
   color: var(--text-muted);
-}
-
-body .cm-tag {
-  color: var(--text-tag);
 }
 
 body .side-dock-ribbon-tab.is-active {
@@ -629,21 +718,16 @@ body .side-dock-ribbon-tab.is-active {
 }
 
 body .side-dock-ribbon-tab.is-active .side-dock-ribbon-tab-inner:hover {
-  color: var(--color-base-40);  background-color: var(--background-secondary);
+  color: var(--color-base-40);
+  background-color: var(--background-secondary);
 }
 
-.is-translucent .nav-file-title:not(.is-active) {
-  background-color: transparent;
-}
-
+.is-translucent .nav-file-title:not(.is-active),
 .is-translucent .nav-folder-title {
   background-color: transparent;
 }
 
-body .nav-file-title:hover {
-  color: var(--text-normal);
-}
-
+body .nav-file-title:hover,
 body .nav-folder-title:hover {
   color: var(--text-normal);
 }
@@ -670,12 +754,12 @@ body .search-result-file-matched-text {
   color: var(--text-normal);
 }
 
-.side-dock-ribbon-tab:hover,
-.side-dock-ribbon-tab-inner:hover,
-.side-dock-ribbon-action:hover,
-.side-dock-ribbon-action.is-active:hover,
-.nav-action-button:hover,
-.side-dock-collapse-btn:hover {
+body .side-dock-ribbon-tab:hover,
+body .side-dock-ribbon-tab-inner:hover,
+body .side-dock-ribbon-action:hover,
+body .side-dock-ribbon-action.is-active:hover,
+body .nav-action-button:hover,
+body .side-dock-collapse-btn:hover {
   color: var(--text-normal);
 }
 
@@ -685,130 +769,30 @@ body .search-result-file-matched-text {
 
 .search-empty-state {
   width: auto;
-  padding-left: 15px;
-  padding-right: 15px;
+  padding-inline: 15px;
   line-height: normal;
 }
 
-/* ============================
-   NORMAL TEXT
-   ============================ */
-
-.markdown-preview-view {
-  color: var(--text-normal);
-  padding-left: 8%;
-  padding-right: 4%;
-}
-
-.mod-single-child .markdown-preview-view {
-  color: var(--text-normal);
-  padding-left: 10%;
-  padding-right: 10%;
-}
-
-.cm-s-obsidian {
-  color: var(--text-normal);
-  padding-left: 8%;
-  padding-right: 4%;
-}
-
-.mod-single-child .cm-s-obsidian {
-  color: var(--text-normal);
-  padding-left: 8%;
-  padding-right: 4%;
-}
-
-/* ============================
-   HEADINGS
-   ============================ */
-
-.markdown-preview-view h1 { color: var(--text-title-h1); }
-.markdown-preview-view h2 { color: var(--text-title-h2); }
-.markdown-preview-view h3 { color: var(--text-title-h3); }
-.markdown-preview-view h4 { color: var(--text-title-h4); }
-.markdown-preview-view h5 { color: var(--text-title-h5); }
-.markdown-preview-view h6 { color: var(--text-title-h6); }
-.cm-header-1 { color: var(--text-title-h1); }
-.cm-header-2 { color: var(--text-title-h2); }
-.cm-header-3 { color: var(--text-title-h3); }
-.cm-header-4 { color: var(--text-title-h4); }
-.cm-header-5 { color: var(--text-title-h5); }
-.cm-header-6 { color: var(--text-title-h6); }
-
-/* ============================
-   TAGS
-   ============================ */
-
-a.tag {
-  color: var(--text-tag);
-}
-
-body .cm-hashtag {
-  color: var(--text-tag);
-}
-
-/* ============================
-   BOLD / ITALIC / HIGHLIGHT
-   ============================ */
-
-strong {
-  color: var(--markup-code);
-}
-
-.cm-strong {
-  color: var(--markup-code);
-}
-
-em {
-  color: var(--interactive-accent);
-}
-
-.cm-em {
-  color: var(--interactive-accent);
-}
-
-mark {
-  color: var(--background-primary);
-  background-color: var(--text-mark);
-  padding-top: 1px;
-  padding-bottom: 1px;
-}
-
-body .cm-highlight {
-  color: var(--background-primary);
-  background-color: var(--text-mark);
-  padding-top: 1px;
-  padding-bottom: 1px;
-}
-
-/* ============================
-   RIBBONS
-   ============================ */
-
-body .workspace-ribbon.is-collapsed {
-  background-color: var(--background-secondary-alt);
-}
-
-body .workspace-ribbon.mod-right.is-collapsed {
-  background-color: var(--background-secondary-alt);
-}
-
+body .workspace-ribbon.is-collapsed,
+body .workspace-ribbon.mod-right.is-collapsed,
 body .workspace-ribbon.mod-left.is-collapsed {
   background-color: var(--background-secondary-alt);
 }
-
-/* ============================
-   NOTICES
-   ============================ */
 
 body .notice {
   color: var(--text-normal);
   background-color: var(--blockquote-border);
 }
 
-/* ============================
-   CHECKBOXES
-   ============================ */
+body .suggestion-highlight {
+  color: var(--interactive-accent);
+}
+
+body .is-selected {
+  background-color: var(--blockquote-border);
+}
+
+/* ═══ 10. Checkboxes ═══ */
 
 .markdown-preview-view .task-list-item-checkbox {
   appearance: none;
@@ -833,7 +817,6 @@ body .notice {
   text-shadow: 0 0 0.5em var(--color-accent-2);
 }
 
-
 .checkbox-container {
   background-color: var(--background-primary-alt);
   border-radius: 14px;
@@ -852,92 +835,7 @@ body .notice {
   background-color: var(--interactive-accent);
 }
 
-.markdown-preview-view mark {
-  color: var(--text-link);
-  background-color: var(--background-primary-alt);
-}
-
-/* ============================
-   CODE FOLDING
-   ============================ */
-
-.CodeMirror-foldgutter-folded::after,
-.CodeMirror-foldgutter-open::after {
-  opacity: 0.5;
-  color: var(--text-link);
-}
-
-.CodeMirror-foldgutter-folded:hover::after,
-.CodeMirror-foldgutter-open:hover::after {
-  opacity: 1;
-  color: var(--text-link);
-}
-
-.CodeMirror-foldgutter-folded::after {
-  content: "\25BA";
-  color: var(--text-link);
-}
-
-.CodeMirror-foldgutter-open::after {
-  content: "\25BC";
-}
-
-/* ============================
-   BULLET LINES
-   ============================ */
-
-.cm-hmd-list-indent .cm-tab,
-ul ul {
-  position: relative;
-}
-
-.cm-hmd-list-indent .cm-tab::before,
-ul ul::before {
-  content: "";
-  border-left: 1px solid;
-  color: #92CDD6;
-  position: absolute;
-}
-
-.cm-hmd-list-indent .cm-tab::before {
-  left: 0;
-  top: -5px;
-  bottom: -4px;
-}
-
-ul ul::before {
-  left: 0;
-  top: 0;
-  bottom: 0;
-}
-
-.cm-s-obsidian span.cm-formatting-list {
-  color: #8abeb7;
-}
-
-ol {
-  display: block;
-  list-style-type: decimal;
-  margin-block: 1em;
-  margin-inline: 0;
-  padding-inline-start: 40px;
-}
-
-/* ============================
-   SUGGESTIONS
-   ============================ */
-
-body .suggestion-highlight {
-  color: var(--interactive-accent);
-}
-
-body .is-selected {
-  background-color: var(--blockquote-border);
-}
-
-/* ============================
-   PRINT
-   ============================ */
+/* ═══ 11. Print ═══ */
 
 @media print {
   @page {
