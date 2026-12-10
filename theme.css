@@ -34,12 +34,9 @@ settings:
 */
 
 /* ═══ 1. Palette tokens ═══
-   Raw Kanagawa color values. Variants below map these onto Obsidian
-   variables; nothing outside this section and the variant blocks may
-   reference palette names directly. */
+   Only this section and the variant blocks reference palette names. */
 
 body {
-  /* Code presentation (official variables, applied in both views) */
   --code-white-space: pre-wrap;
   --code-size: var(--font-smaller);
 
@@ -86,10 +83,7 @@ body {
   --listLine: #92CDD6; --listBullet: #8abeb7;
 }
 
-/* ═══ 2. Variant: Wave (dark default) ═══
-   Maps palette tokens onto Obsidian variables. Each variant block sets
-   the same variable surface: scheme, base ramp, accent, surfaces, text,
-   headings, canvas, links, code syntax. */
+/* ═══ 2. Variant: Wave (dark default) ═══ */
 
 body.theme-dark {
   --color-scheme: dark;
@@ -165,8 +159,6 @@ body.theme-dark {
   --interactive-accent: var(--crystalBlue);
   --blockquote-border: var(--springViolet1);
 
-  /* Code syntax (official --code-* variables; Obsidian applies them in
-     both editing and reading views) */
   --code-background: var(--sumiInk0);
   --code-normal: var(--fujiWhite);
   --code-comment: var(--fujiGray);
@@ -234,7 +226,6 @@ body.theme-dark.kanagawa-dragon {
   --interactive-accent: var(--dragonBlue2);
   --blockquote-border: var(--dragonGray3);
 
-  /* Code syntax */
   --code-background: var(--dragonBlack0);
   --code-normal: var(--dragonWhite);
   --code-comment: var(--dragonAsh);
@@ -325,7 +316,6 @@ body.theme-light {
   --interactive-accent: var(--lotusBlue3);
   --blockquote-border: var(--lotusViolet2);
 
-  /* Code syntax */
   --code-background: var(--lotusGray);
   --code-normal: var(--lotusInk1);
   --code-comment: var(--lotusGray3);
@@ -508,10 +498,7 @@ body .markdown-embed-link:hover {
   margin-bottom: 0;
 }
 
-/* ═══ 7. Code and syntax ═══
-   Syntax colors come from the official --code-* variables set per variant
-   (section 2-4); Obsidian applies them in both editing and reading views.
-   Only geometry lives here. */
+/* ═══ 7. Code and syntax ═══ */
 
 body pre code {
   padding: 5px;
