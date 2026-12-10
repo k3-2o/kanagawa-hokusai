@@ -502,9 +502,15 @@ body .markdown-embed-link:hover {
 body pre code {
   padding: 5px;
   color: var(--kanagawa-foreground);
-  line-height: normal;
   display: block;
   background-color: var(--code-background);
+}
+
+.markdown-rendered pre code {
+  color: var(--kanagawa-foreground);
+  padding: 1em;
+  line-height: var(--line-height-normal);
+  white-space: pre-wrap;
 }
 
 body .markdown-preview-view pre {
@@ -513,7 +519,7 @@ body .markdown-preview-view pre {
 
 code {
   background-color: var(--code-background);
-  color: var(--kanagawa-foreground);
+  color: var(--markup-code);
 }
 
 body .cm-inline-code {
@@ -584,6 +590,18 @@ body .cm-s-obsidian span.cm-inline-code {
 
 .cm-hmd-codeblock.cm-comment {
   color: var(--kanagawa-comment);
+}
+
+.token.keyword {
+  color: var(--kanagawa-keyword);
+}
+
+.token.comment {
+  color: var(--kanagawa-comment);
+}
+
+.token.variable {
+  color: var(--kanagawa-variable);
 }
 
 .token.function {
