@@ -39,6 +39,10 @@ settings:
    reference palette names directly. */
 
 body {
+  /* Code presentation (official variables, applied in both views) */
+  --code-white-space: pre-wrap;
+  --code-size: var(--font-smaller);
+
   /* Sumi ink (Wave darks) */
   --sumiInk0: #16161D; --sumiInk1: #181820; --sumiInk2: #1a1a22;
   --sumiInk3: #1F1F28; --sumiInk4: #2A2A37; --sumiInk5: #363646; --sumiInk6: #54546D;
@@ -161,17 +165,20 @@ body.theme-dark {
   --interactive-accent: var(--crystalBlue);
   --blockquote-border: var(--springViolet1);
 
-  /* Code syntax */
-  --code-normal: var(--fujiGray);
+  /* Code syntax (official --code-* variables; Obsidian applies them in
+     both editing and reading views) */
   --code-background: var(--sumiInk0);
-  --kanagawa-foreground: var(--fujiWhite);
-  --kanagawa-comment: var(--fujiGray);
-  --kanagawa-keyword: var(--oniViolet);
-  --kanagawa-definition: var(--crystalBlue);
-  --kanagawa-variable: var(--fujiWhite);
-  --kanagawa-number: var(--sakuraPink);
-  --kanagawa-function: var(--crystalBlue);
-  --kanagawa-string: var(--springGreen);
+  --code-normal: var(--fujiWhite);
+  --code-comment: var(--fujiGray);
+  --code-function: var(--crystalBlue);
+  --code-important: var(--peachRed);
+  --code-keyword: var(--oniViolet);
+  --code-operator: var(--oniViolet);
+  --code-property: var(--springBlue);
+  --code-punctuation: var(--fujiGray);
+  --code-string: var(--springGreen);
+  --code-tag: var(--waveRed);
+  --code-value: var(--sakuraPink);
 }
 
 /* ═══ 3. Variant: Dragon (dark alt) ═══ */
@@ -228,16 +235,18 @@ body.theme-dark.kanagawa-dragon {
   --blockquote-border: var(--dragonGray3);
 
   /* Code syntax */
-  --code-normal: var(--dragonGray2);
   --code-background: var(--dragonBlack0);
-  --kanagawa-foreground: var(--dragonWhite);
-  --kanagawa-comment: var(--dragonAsh);
-  --kanagawa-keyword: var(--dragonViolet);
-  --kanagawa-definition: var(--dragonBlue2);
-  --kanagawa-variable: var(--dragonWhite);
-  --kanagawa-number: var(--dragonPink);
-  --kanagawa-function: var(--dragonBlue2);
-  --kanagawa-string: var(--dragonGreen2);
+  --code-normal: var(--dragonWhite);
+  --code-comment: var(--dragonAsh);
+  --code-function: var(--dragonBlue2);
+  --code-important: var(--dragonRed);
+  --code-keyword: var(--dragonViolet);
+  --code-operator: var(--dragonViolet);
+  --code-property: var(--dragonTeal);
+  --code-punctuation: var(--dragonGray2);
+  --code-string: var(--dragonGreen2);
+  --code-tag: var(--dragonOrange2);
+  --code-value: var(--dragonPink);
 }
 
 /* ═══ 4. Variant: Lotus (light) ═══ */
@@ -317,16 +326,18 @@ body.theme-light {
   --blockquote-border: var(--lotusViolet2);
 
   /* Code syntax */
-  --code-normal: var(--lotusGray3);
   --code-background: var(--lotusGray);
-  --kanagawa-foreground: var(--lotusInk1);
-  --kanagawa-comment: var(--lotusGray3);
-  --kanagawa-keyword: var(--lotusViolet4);
-  --kanagawa-definition: var(--lotusBlue4);
-  --kanagawa-variable: var(--lotusInk1);
-  --kanagawa-number: var(--lotusPink);
-  --kanagawa-function: var(--lotusBlue4);
-  --kanagawa-string: var(--lotusGreen);
+  --code-normal: var(--lotusInk1);
+  --code-comment: var(--lotusGray3);
+  --code-function: var(--lotusBlue4);
+  --code-important: var(--lotusRed);
+  --code-keyword: var(--lotusViolet4);
+  --code-operator: var(--lotusViolet4);
+  --code-property: var(--lotusAqua);
+  --code-punctuation: var(--lotusGray2);
+  --code-string: var(--lotusGreen);
+  --code-tag: var(--lotusPink);
+  --code-value: var(--lotusRed2);
 }
 
 /* ═══ 5. Typography ═══ */
@@ -497,20 +508,21 @@ body .markdown-embed-link:hover {
   margin-bottom: 0;
 }
 
-/* ═══ 7. Code and syntax ═══ */
+/* ═══ 7. Code and syntax ═══
+   Syntax colors come from the official --code-* variables set per variant
+   (section 2-4); Obsidian applies them in both editing and reading views.
+   Only geometry lives here. */
 
 body pre code {
   padding: 5px;
-  color: var(--kanagawa-foreground);
+  color: var(--code-normal);
   display: block;
   background-color: var(--code-background);
 }
 
 .markdown-rendered pre code {
-  color: var(--kanagawa-foreground);
   padding: 1em;
   line-height: var(--line-height-normal);
-  white-space: pre-wrap;
 }
 
 body .markdown-preview-view pre {
@@ -519,12 +531,12 @@ body .markdown-preview-view pre {
 
 code {
   background-color: var(--code-background);
-  color: var(--markup-code);
+  color: var(--code-normal);
 }
 
 body .cm-inline-code {
   background-color: var(--background-primary-alt);
-  color: var(--kanagawa-foreground);
+  color: var(--code-normal);
   bottom: 0;
 }
 
@@ -553,76 +565,6 @@ body .cm-s-obsidian span.cm-inline-code {
   border-left-width: 0;
   border-radius: 0 4px 4px 0;
   border-right-width: 1px;
-}
-
-.cm-s-obsidian pre.HyperMD-codeblock {
-  color: var(--markup-code);
-}
-
-.cm-hmd-codeblock {
-  color: var(--kanagawa-foreground);
-}
-
-.cm-hmd-codeblock.cm-keyword,
-.cm-hmd-codeblock.cm-operator {
-  color: var(--kanagawa-keyword);
-}
-
-.cm-def.cm-hmd-codeblock {
-  color: var(--kanagawa-definition);
-}
-
-.cm-hmd-codeblock.cm-variable {
-  color: var(--kanagawa-variable);
-}
-
-.cm-hmd-codeblock.cm-number {
-  color: var(--kanagawa-number);
-}
-
-.cm-builtin.cm-hmd-codeblock {
-  color: var(--kanagawa-function);
-}
-
-.cm-hmd-codeblock.cm-string {
-  color: var(--kanagawa-string);
-}
-
-.cm-hmd-codeblock.cm-comment {
-  color: var(--kanagawa-comment);
-}
-
-.token.keyword {
-  color: var(--kanagawa-keyword);
-}
-
-.token.comment {
-  color: var(--kanagawa-comment);
-}
-
-.token.variable {
-  color: var(--kanagawa-variable);
-}
-
-.token.function {
-  color: var(--kanagawa-definition);
-}
-
-.token.operator {
-  color: var(--kanagawa-keyword);
-}
-
-.token.number,
-.token.boolean {
-  color: var(--kanagawa-number);
-}
-
-.token.builtin {
-  color: var(--kanagawa-function);
-}
-
-.token.string {
-  color: var(--kanagawa-string);
 }
 
 .CodeMirror-foldgutter-folded::after,
